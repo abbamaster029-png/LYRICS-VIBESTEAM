@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LVT044 - Bin Massoud</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:25px 12px;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(145deg,#020b19,#06264a);
+ color:#fff;display:flex;justify-content:center;
+}
+.card{
+ width:100%;max-width:380px;padding:25px 20px;
+ border:1px solid #dcae36;border-radius:20px;
+ background:linear-gradient(160deg,#0b2340,#031225);
+ text-align:center;box-shadow:0 10px 35px #0008;
+}
+.logo{
+ width:76px;height:76px;border:2px solid #e0ad22;
+ border-radius:50%;margin:auto;display:flex;
+ align-items:center;justify-content:center;
+ color:#f2c43d;font-size:25px;font-weight:bold;
+}
+h2{color:#f2c43d;margin:14px 0 5px}
+.subtitle{font-size:12px;color:#c7d4e5;letter-spacing:1px}
+.avatar{
+ width:75px;height:75px;border-radius:50%;
+ margin:22px auto 10px;background:#e0ad22;
+ color:#06172d;display:flex;align-items:center;
+ justify-content:center;font-size:30px;font-weight:bold;
+}
+.name{font-size:22px;font-weight:bold;color:#fff}
+.username{color:#e0ad22;margin:6px 0 15px}
+.status{
+ display:inline-block;background:#123c32;color:#65e6a8;
+ padding:7px 17px;border-radius:20px;font-size:12px;
+ margin-bottom:18px;
+}
+.info{
+ text-align:left;background:#071a30;
+ border:1px solid #183956;border-radius:12px;
+ padding:13px;margin:8px 0;
+}
+.info small{color:#e0ad22;display:block;margin-bottom:5px}
+.info p{margin:0;overflow-wrap:anywhere}
+.qr{
+ background:white;padding:12px;width:max-content;
+ margin:20px auto;border-radius:10px;
+}
+input{
+ width:100%;padding:12px;border-radius:8px;
+ border:1px solid #dcae36;background:#06172d;
+ color:white;margin:10px 0;
+}
+button{
+ background:#e0ad22;color:#06172d;border:0;
+ padding:11px 20px;border-radius:8px;font-weight:bold;
+ cursor:pointer;
+}
+#privateInfo{display:none;text-align:left}
+footer{font-size:11px;color:#aabbd0;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="card">
+ <div class="logo">LV</div>
+ <h2>LYRICS VIBES TEAM</h2>
+ <div class="subtitle">OFFICIAL MEMBER PROFILE</div>
+
+ <div class="avatar">B</div>
+ <div class="name">Bin Massoud</div>
+ <div class="username">bin MASSAOUD</div>
+ <div class="status">● ACTIVE MEMBER</div>
+
+ <div class="info">
+  <small>MEMBER ID</small>
+  <p>LVT044</p>
+ </div>
+ <div class="info">
+  <small>PHONE NUMBER</small>
+  <p>+227 90782417</p>
+ </div>
+ <div class="info">
+  <small>EMAIL ADDRESS</small>
+  <p>dalibarilimi@gmail.com</p>
+ </div>
+ <div class="info">
+  <small>AGE</small>
+  <p>20 Years</p>
+ </div>
+ <div class="info">
+  <small>COUNTRY</small>
+  <p>Niger Republic</p>
+ </div>
+ <div class="info">
+  <small>REASON FOR JOINING</small>
+  <p>To learn good lyrics.</p>
+ </div>
+ <div class="info">
+  <small>COMPETITION EXPERIENCE</small>
+  <p>No</p>
+ </div>
+
+ <input type="password" id="password" placeholder="Enter private password">
+ <button onclick="unlock()">Unlock Private Information</button>
+
+ <div id="privateInfo">
+  <div class="info">
+   <small>PRIVATE INFORMATION</small>
+   <p>No additional private information provided.</p>
+  </div>
+ </div>
+
+ <div class="qr" id="qrcode"></div>
+ <footer>LYRICS VIBES TEAM © 2026</footer>
+</div>
+
+<script>
+const memberPassword = "Bin44@";
+
+function unlock(){
+ if(document.getElementById("password").value === memberPassword){
+  document.getElementById("privateInfo").style.display="block";
+ }else{
+  alert("Incorrect password!");
+ }
+}
+
+new QRCode(document.getElementById("qrcode"),{
+ text:window.location.href.split("#")[0],
+ width:120,height:120
+});
+</script>
+</body>
+</html>
